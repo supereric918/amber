@@ -31,6 +31,11 @@
 
 Anyone running multiple AI agents on real work hits the same underlying law: **chat windows are amnesiac and siloed by default, while flat shared Markdown lets models overwrite history or treat yesterday's unverified guess as today's fact. Durable multi-agent memory requires one shared database, automatic pre-prompt recall, and a hard database-level split between "written by an agent" and "verified by a human".**
 
+**What changes tomorrow morning once `Amber` is running:**
+- A pitfall you solved in Claude Code last night is automatically recalled when you open Cursor or Antigravity this morning—without repeating yourself.
+- An agent's unverified guess can never be stamped `verified` behind your back: PostgreSQL itself blocks the write.
+- Even if your embedding model or Ollama goes offline, agents keep writing and searching via millisecond bilingual keyword fallback.
+
 ## Six Core Engineering Capabilities
 
 | Capability | Problem Solved | Engineering Implementation |
@@ -58,6 +63,9 @@ flowchart LR
 ```
 
 ## Quick Start (Docker Compose)
+
+> **Prefer not to set up Docker & env files by hand? Paste this into your AI coding agent:**  
+> `Read https://github.com/supereric918/amber, check my local Docker/PostgreSQL setup, generate strong random passwords in .env, start Amber, and verify /health returns 200.`
 
 1. Copy `.env.example` to `.env` and replace every `change-me-*` password and token:
 
