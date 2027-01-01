@@ -1,0 +1,55 @@
+{
+  "name": "@supereric918/amber",
+  "version": "1.0.0",
+  "description": "Multi-agent shared memory MCP server backed by PostgreSQL, pgvector, and pg_trgm with column-level tamper resistance.",
+  "type": "module",
+  "main": "./hub-server.mjs",
+  "bin": {
+    "amber": "./hub-server.mjs",
+    "amber-verify": "./tools/verify_cli.mjs",
+    "amber-archive": "./tools/archive_cli.mjs"
+  },
+  "files": [
+    "hub-server.mjs",
+    "db/init.sql",
+    "scripts/render-init.sh",
+    "tools/verify_cli.mjs",
+    "tools/archive_cli.mjs",
+    "LICENSE",
+    "COMMERCIAL-LICENSE.md",
+    "THIRD-PARTY-NOTICES.md",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "start": "node hub-server.mjs --http",
+    "start:stdio": "node hub-server.mjs",
+    "test": "node test/run-tests.mjs"
+  },
+  "keywords": [
+    "amber",
+    "mcp",
+    "memory",
+    "multi-agent",
+    "postgresql",
+    "pgvector",
+    "pg_trgm",
+    "hybrid-search"
+  ],
+  "author": "SuperEric <supereric918@gmail.com>",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/supereric918/amber.git"
+  },
+  "bugs": {
+    "url": "https://github.com/supereric918/amber/issues"
+  },
+  "homepage": "https://github.com/supereric918/amber#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  }
+}

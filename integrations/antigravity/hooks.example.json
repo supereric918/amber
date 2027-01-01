@@ -1,0 +1,12 @@
+{
+  "amber-recall": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 /path/to/amber/integrations/recall_hook.py --client antigravity",
+        "timeout": 5
+      }
+    ]
+  }
+}

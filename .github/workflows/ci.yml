@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit & Security Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: amber_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_postgres_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d amber_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Ensure psql is available
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-client
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Smoke-test render-init.sh and standalone init.sql
+        env:
+          TEST_DATABASE_URL: postgres://postgres:ci_postgres_password@127.0.0.1:5432/amber_test
+        run: |
+          ./scripts/render-init.sh 768 > /tmp/rendered-init.sql
+          psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -v EMBED_DIMS=768 -f db/init.sql
+
+      - name: Run test suite
+        env:
+          TEST_DATABASE_URL: postgres://postgres:ci_postgres_password@127.0.0.1:5432/amber_test
+        run: npm test
+
+  docker-smoke:
+    name: Docker Compose Smoke Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare CI override with mock embedding service
+        run: |
+          cat > .env <<'EOF'
+          POSTGRES_DB=amber
+          POSTGRES_USER=postgres
+          POSTGRES_PASSWORD=ci-super-secret
+          APP_DB_PASSWORD=ci-app-secret
+          ADMIN_DB_PASSWORD=ci-admin-secret
+          BOOTSTRAP_AGENTS=agent-a,agent-b
+          HUB_AGENT_TOKENS=agent-a:ci-token-agent-a-0001,agent-b:ci-token-agent-b-0002
+          EMBED_URL=http://mock-embed:11435/v1/embeddings
+          EMBED_MODEL=mock-embed
+          EMBED_DIMS=768
+          HUB_HTTP_PORT=11440
+          EOF
+
+          cat > docker-compose.ci.yml <<'EOF'
+          services:
+            mock-embed:
+              image: node:22-alpine
+              command: ["node", "/app/mock-embed.mjs"]
+              environment:
+                MOCK_EMBED_HOST: 0.0.0.0
+                MOCK_EMBED_PORT: 11435
+                MOCK_EMBED_DIMS: 768
+              volumes:
+                - ./test/mock-embed.mjs:/app/mock-embed.mjs:ro
+          EOF
+
+      - name: Build and start stack
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build
+
+      - name: Wait for /health and exercise MCP endpoints
+        run: |
+          ok=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11440/health; then
+              echo ""
+              ok=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "Amber did not become healthy in time"
+            docker compose -f docker-compose.yml -f docker-compose.ci.yml logs
+            exit 1
+          fi
+
+          # Verify health payload
+          node -e "
+            fetch('http://127.0.0.1:11440/health')
+              .then(async r => {
+                const body = await r.json();
+                console.log('health:', r.status, body);
+                if (r.status !== 200 || body.ok !== true || body.pg !== true || body.embed !== true) {
+                  process.exit(1);
+                }
+              });
+          "
+
+          # Real MCP call: initialize + mem_write + mem_search as agent-a
+          curl -fsS -X POST http://127.0.0.1:11440/mcp/agent-a \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ci-token-agent-a-0001" \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}' | grep -q '"agentId":"agent-a"'
+
+          curl -fsS -X POST http://127.0.0.1:11440/mcp/agent-a \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ci-token-agent-a-0001" \
+            -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"mem_write","arguments":{"scope":"env_fact","content":"ci smoke memory entry","tags":["ci"]}}}' | grep -q 'Stored #'
+
+          curl -fsS -X POST http://127.0.0.1:11440/mcp/agent-a \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ci-token-agent-a-0001" \
+            -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"mem_search","arguments":{"query":"ci smoke memory","format":"json"}}}' \
+            | node -e "
+              const fs = require('fs');
+              const resp = JSON.parse(fs.readFileSync(0, 'utf8'));
+              const rows = JSON.parse(resp.result.content[0].text);
+              if (!Array.isArray(rows) || !rows.some(r => r.writer === 'agent-a')) {
+                console.error('Unexpected mem_search payload:', resp);
+                process.exit(1);
+              }
+              console.log('mem_search ok, hits:', rows.length);
+            "
+
+          # Identity mismatch check: agent-a token against /mcp/agent-b must return 403
+          status=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:11440/mcp/agent-b \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ci-token-agent-a-0001" \
+            -d '{"jsonrpc":"2.0","id":4,"method":"ping"}')
+          echo "mismatch status: $status"
+          test "$status" -eq 403
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml logs
+
+      - name: Tear down stack
+        if: always()
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml down -v

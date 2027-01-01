@@ -1,0 +1,27 @@
+# Amber
+
+> Preserve your agents' memory like amber—shared, verifiable, and built to last. Multi-agent shared memory & registry MCP server backed by PostgreSQL, `pgvector`, and `pg_trgm`.
+
+## Problem Solved
+Running multiple AI agents (Claude Code, Cursor, OpenCode, Antigravity) against isolated chats or flat Markdown notes causes cross-session amnesia, silent overwrites, and self-verified hallucinations. Amber puts shared memory, skills registry, and MCP registry in PostgreSQL behind one MCP server (`--http` or `stdio`), enforces `verified` isolation at the database column-privilege & RLS layer, and ships a pre-prompt recall hook.
+
+## Key Facts
+- License: AGPL-3.0-or-later (+ Commercial license available)
+- Real-world scale: 14 agent identities sharing ~16,000 memories on one HTTP instance
+- Security model: `memory_hub_app` role cannot `INSERT`/`UPDATE` `verified=true`, mutate `content`, alter other agents' rows (RLS), or `DELETE` rows; `mem_verify` is excluded from MCP tools and restricted to admin CLI with `audit_log`
+- Append-only version chains (`superseded` + `supersedes_id`) with row-level `SELECT ... FOR UPDATE` locking
+- Bilingual EN/ZH hybrid retrieval (`pgvector` HNSW + `pg_trgm` GIN + Reciprocal Rank Fusion `k=60`), graceful degradation to `kw-only` when embeddings are offline
+- Built-in shared `skills_registry`, `mcp_registry`, and `hub_stats` with locked 24h write quotas
+- Includes `integrations/recall_hook.py` for automatic pre-prompt memory lookup in Claude Code and Antigravity (62 core tests + 11 hook tests)
+
+## Quick Start
+```bash
+cp .env.example .env
+docker compose --profile ollama up -d --build
+```
+
+## Key Files
+- [README (EN)](https://github.com/supereric918/amber/blob/main/README.md)
+- [README (ZH)](https://github.com/supereric918/amber/blob/main/README.zh-CN.md)
+- [Security & Threat Model](https://github.com/supereric918/amber/blob/main/SECURITY.md)
+- [Pre-Prompt Recall Hook](https://github.com/supereric918/amber/tree/main/integrations)

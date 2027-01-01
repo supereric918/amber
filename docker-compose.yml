@@ -1,0 +1,71 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-amber}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+      ADMIN_DB_PASSWORD: ${ADMIN_DB_PASSWORD:?Set ADMIN_DB_PASSWORD in .env}
+      EMBED_DIMS: ${EMBED_DIMS:-768}
+      BOOTSTRAP_AGENTS: ${BOOTSTRAP_AGENTS:-agent-a,agent-b}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/schema/init.sql:ro
+      - ./scripts/init-docker-db.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-amber}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  amber:
+    image: amber:local
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://memory_hub_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}@db:5432/${POSTGRES_DB:-amber}
+      HUB_AGENT_TOKENS: ${HUB_AGENT_TOKENS:?Set HUB_AGENT_TOKENS in .env (format agentA:tokenA,agentB:tokenB; tokens >= 16 chars)}
+      EMBED_URL: ${EMBED_URL:-http://ollama:11434/v1/embeddings}
+      EMBED_API_KEY: ${EMBED_API_KEY:-}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+      EMBED_DIMS: ${EMBED_DIMS:-768}
+      EMBED_TIMEOUT_MS: ${EMBED_TIMEOUT_MS:-15000}
+      HUB_HEALTH_EMBED_TTL_S: ${HUB_HEALTH_EMBED_TTL_S:-60}
+      # 0.0.0.0 applies inside the container network only; host port is bound to 127.0.0.1 below.
+      HUB_HTTP_BIND: 0.0.0.0
+      HUB_HTTP_PORT: 11440
+      HUB_HTTP_MAX_UPTIME_H: 0
+      HUB_CORS_ORIGINS: ${HUB_CORS_ORIGINS:-}
+      HUB_ALLOWED_HOSTS: ${HUB_ALLOWED_HOSTS:-}
+      HUB_DAILY_QUOTA: ${HUB_DAILY_QUOTA:-200}
+      HUB_READONLY: ${HUB_READONLY:-0}
+    ports:
+      - "127.0.0.1:${HUB_HTTP_PORT:-11440}:11440"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:11440/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+  # Optional local embedding server (no model weights are bundled).
+  # Start with: docker compose --profile ollama up -d
+  # Then pull a 768-dim model: docker compose --profile ollama exec ollama ollama pull nomic-embed-text
+  # Until the model is pulled, amber /health reports 503 (unhealthy) and keyword-only search remains active.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  pgdata:
+  ollama_data:
