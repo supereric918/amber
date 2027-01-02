@@ -1,12 +1,12 @@
 <div align="center">
 
+**English** &nbsp;|&nbsp; **[👉 简体中文文档 (Chinese)](README.zh-CN.md)**
+
 # Amber
 
 **Preserve your agents' memory like amber—shared, verifiable, and built to last.**
 
-*A multi-agent shared memory & registry MCP server backed by PostgreSQL, `pgvector`, and `pg_trgm`: DB-enforced tamper resistance, append-only version chains, bilingual RRF hybrid search, and a pre-prompt recall hook.*
-
-**English** | [简体中文](README.zh-CN.md)
+*A multi-agent shared memory & registry MCP server backed by PostgreSQL 17, `pgvector`, and `pg_trgm`: DB-enforced tamper resistance, append-only version chains, bilingual RRF hybrid search, and a pre-prompt recall hook.*
 
 [![CI](https://github.com/supereric918/amber/actions/workflows/ci.yml/badge.svg)](https://github.com/supereric918/amber/actions/workflows/ci.yml)
 [![PostgreSQL 17 + pgvector](https://img.shields.io/badge/PostgreSQL-17%20%2B%20pgvector-336791?logo=postgresql&logoColor=white)](db/init.sql)
@@ -285,7 +285,7 @@ Wire up [`integrations/recall_hook.py`](integrations/README.md), which queries `
 
 | Repository | What It Does | License |
 |---|---|---|
-| **[`amber`](https://github.com/supereric918/amber)** | Multi-agent shared memory & registry MCP server (PostgreSQL + pgvector) with DB-enforced tamper resistance *(this repo)* | `AGPL-3.0 + Commercial` |
+| **[`amber`](https://github.com/supereric918/amber)** | Multi-agent shared memory & registry MCP server (PostgreSQL 17 + pgvector) with DB-enforced tamper resistance *(this repo)* | `AGPL-3.0 + Commercial` |
 | [`nomos`](https://github.com/supereric918/nomos) | ~9 KB agent-native operating protocol: 8 red lines, CTO stop gate & self-built user profile | `MIT` |
 | [`mcp-http-gateway`](https://github.com/supereric918/mcp-http-gateway) | Zero-dependency `stdio` → Streamable HTTP MCP gateway with lazy wake & 0 MB idle sleep | `MIT` |
 | [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf) | Exact 16:9 HTML slide decks to offline PDFs with Poppler layout lint & font subsetting | `MIT` |

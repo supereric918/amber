@@ -1,12 +1,12 @@
 <div align="center">
 
+[English](README.md) &nbsp;|&nbsp; **简体中文**
+
 # Amber · 琥珀
 
 **让你的 Agent 记忆如琥珀般历久弥新。**
 
-*基于 PostgreSQL、`pgvector` 与 `pg_trgm` 的多 Agent 共享记忆与资产中枢：数据库列级防篡改、只追加版本链、中英 RRF 混合检索、回答前自动唤起钩子。*
-
-[English](README.md) | **简体中文**
+*基于 PostgreSQL 17、`pgvector` 与 `pg_trgm` 的多 Agent 共享记忆与资产中枢：数据库列级防篡改、只追加版本链、中英 RRF 混合检索、回答前自动唤起钩子。*
 
 [![CI](https://github.com/supereric918/amber/actions/workflows/ci.yml/badge.svg)](https://github.com/supereric918/amber/actions/workflows/ci.yml)
 [![PostgreSQL 17 + pgvector](https://img.shields.io/badge/PostgreSQL-17%20%2B%20pgvector-336791?logo=postgresql&logoColor=white)](db/init.sql)
@@ -64,7 +64,7 @@ flowchart LR
 
 ## 5 分钟快速启动（Docker Compose）
 
-> **上手门槛提示**：Amber 依托 Docker + PostgreSQL 17，适合同时用 2 个以上 AI 客户端的重度玩家或研发团队。如果你是刚接触 AI Agent 的纯新手，建议先花 30 秒体验零依赖的 [`nomos（约法）`](https://github.com/supereric918/nomos) 与 [`html-deck-to-pdf（一稿过）`](https://github.com/supereric918/html-deck-to-pdf)。
+> **上手门槛提示**：Amber 依托 Docker + PostgreSQL 17，适合同时用 2 个以上 AI 客户端的重度玩家或研发团队。如果你是刚接触 AI Agent 的纯新手，建议先花 30 秒体验零依赖的 [`nomos（约法）`](https://github.com/supereric918/nomos/blob/main/README.zh-CN.md) 与 [`html-deck-to-pdf（一稿过）`](https://github.com/supereric918/html-deck-to-pdf/blob/main/README.zh-CN.md)。
 
 > **不想自己手配 Docker 和 `.env`？直接把下面这句话发给你的 AI 助手：**  
 > `请阅读 https://github.com/supereric918/amber，检查我本机的 Docker 环境，生成强随机密码写入 .env，帮我启动 Amber 并验证 /health 返回 200。`
@@ -285,11 +285,11 @@ python3 -m unittest discover -s integrations/tests -v
 
 | 仓库 | 中文名与定位 | 协议 |
 |---|---|---|
-| **[`amber`](https://github.com/supereric918/amber)** | **琥珀** · 多 Agent 共享记忆与资产中枢（PostgreSQL + pgvector），数据库层防篡改 *（当前项目）* | `AGPL-3.0 + Commercial` |
-| [`nomos`](https://github.com/supereric918/nomos) | **约法** · 给 Agent 的 ~9 KB 运行协议：8 条红线、CTO 叫停门与自动建档 | `MIT` |
-| [`mcp-http-gateway`](https://github.com/supereric918/mcp-http-gateway) | **MCP 中枢** · 零依赖 `stdio` → HTTP 共享网关，按需唤醒、闲时 0 MB 休眠 | `MIT` |
-| [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf) | **一稿过** · AI 写 HTML 演示稿导出 16:9 满版离线 PDF + 版式体检 + 字体裁剪 | `MIT` |
-| [`visual-qa`](https://github.com/supereric918/visual-qa) | **眼见为实** · ~2.5 秒出 4 视口拼图 + 9 项 DOM/光学验收，防 AI 盲交 | `MIT` |
+| **[`amber`](https://github.com/supereric918/amber/blob/main/README.zh-CN.md)** | **琥珀** · 多 Agent 共享记忆与资产中枢（PostgreSQL 17 + pgvector），数据库层防篡改 *（当前项目）* | `AGPL-3.0 + Commercial` |
+| [`nomos`](https://github.com/supereric918/nomos/blob/main/README.zh-CN.md) | **约法** · 给 Agent 的 ~9 KB 运行协议：8 条红线、CTO 叫停门与自动建档 | `MIT` |
+| [`mcp-http-gateway`](https://github.com/supereric918/mcp-http-gateway/blob/main/README.zh-CN.md) | **MCP 中枢** · 零依赖 `stdio` → HTTP 共享网关，按需唤醒、闲时 0 MB 休眠 | `MIT` |
+| [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf/blob/main/README.zh-CN.md) | **一稿过** · AI 写 HTML 演示稿导出 16:9 满版离线 PDF + 版式体检 + 字体裁剪 | `MIT` |
+| [`visual-qa`](https://github.com/supereric918/visual-qa/blob/main/README.zh-CN.md) | **眼见为实** · ~2.5 秒出 4 视口拼图 + 9 项 DOM/光学验收，防 AI 盲交 | `MIT` |
 
 如果 `amber` 帮你的多 Agent 记住了上下文、拦住了自造幻觉，欢迎点颗 **Star** 收藏，**[关注赛博大表哥（@supereric918）](https://github.com/supereric918)** 蹲后续开源（全网同名：赛博大表哥）。
 
@@ -299,6 +299,6 @@ python3 -m unittest discover -s integrations/tests -v
 
 <div align="center">
 
-作者：**SuperEric · 赛博大表哥**（[supereric918](https://github.com/supereric918) · `supereric918@gmail.com`）
+作者：**赛博大表哥 · SuperEric**（[supereric918](https://github.com/supereric918) · `supereric918@gmail.com`）
 
 </div>
