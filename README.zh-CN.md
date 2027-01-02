@@ -64,6 +64,8 @@ flowchart LR
 
 ## 5 分钟快速启动（Docker Compose）
 
+> **上手门槛提示**：Amber 依托 Docker + PostgreSQL 17，适合同时用 2 个以上 AI 客户端的重度玩家或研发团队。如果你是刚接触 AI Agent 的纯新手，建议先花 30 秒体验零依赖的 [`nomos（约法）`](https://github.com/supereric918/nomos) 与 [`html-deck-to-pdf（一稿过）`](https://github.com/supereric918/html-deck-to-pdf)。
+
 > **不想自己手配 Docker 和 `.env`？直接把下面这句话发给你的 AI 助手：**  
 > `请阅读 https://github.com/supereric918/amber，检查我本机的 Docker 环境，生成强随机密码写入 .env，帮我启动 Amber 并验证 /health 返回 200。`
 

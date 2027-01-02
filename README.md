@@ -64,6 +64,8 @@ flowchart LR
 
 ## Quick Start (Docker Compose)
 
+> **Who should start here?** Amber runs on Docker + PostgreSQL 17 and is built for multi-client power users and engineering teams. If you are brand new to AI agents and want zero-setup wins first, start with [`nomos`](https://github.com/supereric918/nomos) or [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf).
+
 > **Prefer not to set up Docker & env files by hand? Paste this into your AI coding agent:**  
 > `Read https://github.com/supereric918/amber, check my local Docker/PostgreSQL setup, generate strong random passwords in .env, start Amber, and verify /health returns 200.`
 
