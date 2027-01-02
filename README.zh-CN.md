@@ -281,7 +281,7 @@ python3 -m unittest discover -s integrations/tests -v
 - 全量导出与回灌工具（数据零锁定迁移）。
 - 上架 Official MCP Registry。
 
-## supereric918 开源系列
+## 赛博大表哥（supereric918）开源系列
 
 | 仓库 | 中文名与定位 | 协议 |
 |---|---|---|
@@ -290,6 +290,8 @@ python3 -m unittest discover -s integrations/tests -v
 | [`mcp-http-gateway`](https://github.com/supereric918/mcp-http-gateway) | **MCP 中枢** · 零依赖 `stdio` → HTTP 共享网关，按需唤醒、闲时 0 MB 休眠 | `MIT` |
 | [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf) | **一稿过** · AI 写 HTML 演示稿导出 16:9 满版离线 PDF + 版式体检 + 字体裁剪 | `MIT` |
 | [`visual-qa`](https://github.com/supereric918/visual-qa) | **眼见为实** · ~2.5 秒出 4 视口拼图 + 9 项 DOM/光学验收，防 AI 盲交 | `MIT` |
+
+如果 `amber` 帮你的多 Agent 记住了上下文、拦住了自造幻觉，欢迎点颗 **Star** 收藏，**[关注赛博大表哥（@supereric918）](https://github.com/supereric918)** 蹲后续开源（全网同名：赛博大表哥）。
 
 ## 许可与商业授权
 
