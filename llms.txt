@@ -6,7 +6,7 @@
 Running multiple AI agents (Claude Code, Cursor, OpenCode, Antigravity) against isolated chats or flat Markdown notes causes cross-session amnesia, silent overwrites, and self-verified hallucinations. Amber puts shared memory, skills registry, and MCP registry in PostgreSQL behind one MCP server (`--http` or `stdio`), enforces `verified` isolation at the database column-privilege & RLS layer, and ships a pre-prompt recall hook.
 
 ## Key Facts
-- Author: SuperEric · 赛博大表哥 (https://github.com/supereric918)
+- Author: Eric / 赛博大表哥 (https://github.com/supereric918)
 - License: AGPL-3.0-or-later (+ Commercial license available)
 - Real-world scale: 14 agent identities sharing ~16,000 memories on one HTTP instance
 - Security model: `memory_hub_app` role cannot `INSERT`/`UPDATE` `verified=true`, mutate `content`, alter other agents' rows (RLS), or `DELETE` rows; `mem_verify` is excluded from MCP tools and restricted to admin CLI with `audit_log`

@@ -299,6 +299,6 @@ python3 -m unittest discover -s integrations/tests -v
 
 <div align="center">
 
-作者：**赛博大表哥 · SuperEric**（[supereric918](https://github.com/supereric918) · `supereric918@gmail.com`）
+作者：**赛博大表哥**（[@supereric918](https://github.com/supereric918) · `supereric918@gmail.com`）
 
 </div>

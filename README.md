@@ -281,7 +281,7 @@ Wire up [`integrations/recall_hook.py`](integrations/README.md), which queries `
 - Full export/restore CLI for zero lock-in migrations.
 - Official MCP Registry listing.
 
-## Part of the SuperEric · 赛博大表哥 (supereric918) Open-Source Series
+## Part of Eric's Open-Source Series (赛博大表哥 · @supereric918)
 
 | Repository | What It Does | License |
 |---|---|---|
@@ -291,7 +291,7 @@ Wire up [`integrations/recall_hook.py`](integrations/README.md), which queries `
 | [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf) | Exact 16:9 HTML slide decks to offline PDFs with Poppler layout lint & font subsetting | `MIT` |
 | [`visual-qa`](https://github.com/supereric918/visual-qa) | 4-viewport visual QA contact sheet & 9 deterministic DOM/optical checks in ~2.5s warm | `MIT` |
 
-**[Follow SuperEric · 赛博大表哥 (@supereric918)](https://github.com/supereric918)** for upcoming open-source drops (`bbridge`, `quota-widget`, `camera-tuner`).
+**[Follow Eric · 赛博大表哥 (@supereric918)](https://github.com/supereric918)** for upcoming open-source drops (`bbridge`, `quota-widget`, `camera-tuner`).
 
 ## License & Commercial
 
@@ -299,6 +299,6 @@ Licensed under [`AGPL-3.0-or-later`](LICENSE); for closed-source embedding, redi
 
 <div align="center">
 
-Built by **SuperEric · 赛博大表哥** ([supereric918](https://github.com/supereric918) · `supereric918@gmail.com`)
+Built by **Eric (赛博大表哥)** ([@supereric918](https://github.com/supereric918) · `supereric918@gmail.com`)
 
 </div>
